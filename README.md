@@ -118,6 +118,13 @@ This is analysis, not regulated financial advice, and the assistant says so once
 | Forms | react-hook-form + Zod | One schema validates the form and the API input |
 | Prices | PSX data portal, MUFAP dataset | See below |
 
+## Try the demo
+
+Open [fin.devshub.xyz](https://fin.devshub.xyz), click **Use demo account** to
+fill in the shared demo credentials, then click **Sign in**. This account is
+public and shared: do not enter personal information, real financial records
+or your own API key. Other visitors can see or change its data.
+
 ## Running it
 
 ```bash

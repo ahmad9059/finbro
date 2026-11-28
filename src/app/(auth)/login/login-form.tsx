@@ -10,6 +10,7 @@ import { z } from "zod";
 import { Button } from "~/components/ui/button";
 import { Field, FieldError, FieldLabel } from "~/components/ui/field";
 import { Input } from "~/components/ui/input";
+import { DEMO_ACCOUNT } from "~/lib/demo-account";
 import { authClient } from "~/server/better-auth/client";
 
 const schema = z.object({
@@ -25,6 +26,7 @@ export function LoginForm() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<Values>({
     resolver: zodResolver(schema),
@@ -91,6 +93,28 @@ export function LoginForm() {
         {isSubmitting ? <Loader2 className="animate-spin" /> : null}
         {isSubmitting ? "Signing in" : "Sign in"}
       </Button>
+      <div className="flex flex-col gap-2">
+        <Button
+          type="button"
+          variant="secondary"
+          className="w-full"
+          disabled={isSubmitting}
+          aria-describedby="demo-account-note"
+          onClick={() => {
+            setFormError(null);
+            reset({ ...DEMO_ACCOUNT });
+          }}
+        >
+          Use demo account
+        </Button>
+        <p
+          id="demo-account-note"
+          className="type-legal text-muted-foreground text-center"
+        >
+          Fills in a shared demo account. Click Sign in to explore.
+          Do not enter personal information.
+        </p>
+      </div>
     </form>
   );
 }
